@@ -11,7 +11,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-06b6d4.svg?style=for-the-badge)](LICENSE)
 
 <p align="center">
-  <b>ChronoX Quant</b> is an open-source quantitative time-series intelligence platform. Built with channel-independent <b>PatchTST Transformers</b>, <b>Adaptive Conformal Inference</b> multi-step forecast tunnels, <b>Hidden Markov Models (HMM)</b> regime switching, and <b>Temporal SHAP</b> microstructural feature attributions — executing at sub-2ms latency.
+  <b>ChronoX Quant</b> is an open-source quantitative time-series intelligence platform. Built with channel-independent <b>PatchTST Transformers</b>, <b>Adaptive Conformal Inference</b> multi-step forecast tunnels, <b>Hidden Markov Models (HMM)</b> regime switching, and <b>Temporal SHAP</b> microstructural feature attributions, served through a FastAPI + WebSocket backend.
 </p>
 
 </div>
@@ -113,6 +113,13 @@ npm run dev
 Open `http://localhost:5176` in your browser.
 
 ---
+
+## 📝 Implementation notes and limitations
+
+- **Data is synthetic.** `backend/core/market_stream.py` simulates a BTC/USDT order-book feed; no live exchange data is used.
+- **PatchTST is a NumPy reference implementation of the forward pass** (patching, RevIN, self-attention, linear head) with fixed, randomly initialised weights. There is no training loop yet, so its forecasts are not meaningful; it exists to demonstrate the architecture and to feed the conformal and SHAP components.
+- **The HMM regime detector is fitted** (Baum-Welch EM + Viterbi) on the simulated returns, and the conformal and Shapley components are exercised by the tests below.
+- Next step: train PatchTST in PyTorch on real OHLCV data and report MAE/MAPE against a naive and an ARIMA baseline.
 
 ## 🧪 Benchmark & Test Verification
 
